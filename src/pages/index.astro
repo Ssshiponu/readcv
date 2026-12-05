@@ -1,0 +1,503 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getImageDimensions } from '../lib/imageDimensions';
+
+import profile from '../data/profile.json';
+import experience from '../data/experience.json';
+import projects from '../data/projects.json';
+import skills from '../data/skills.json';
+import education from '../data/education.json';
+import contact from '../data/contact.json';
+
+interface EducationItem {
+  period: string;
+  degree: string;
+  institution: string;
+  url?: string;
+  location?: string;
+  description?: string;
+}
+
+const educationItems = (education.items ?? []) as EducationItem[];
+const avatarDims = getImageDimensions(profile.avatar, { width: 566, height: 566 });
+
+const projectsWithDims = projects.items.map((project) => ({
+  ...project,
+  dimensions: project.image
+    ? getImageDimensions(project.image, { width: 800, height: 500 })
+    : null,
+}));
+
+const currentYear = new Date().getFullYear();
+---
+
+<Layout
+  title={profile.seoTitle}
+  description={profile.seoDescription}
+  ogImage={profile.avatar}
+>
+  <div class="page-shell">
+    <header class="profile-header">
+      <div class="profile-identity">
+        <img
+          src={profile.avatar}
+          alt={profile.avatarAlt}
+          width={avatarDims.width}
+          height={avatarDims.height}
+          fetchpriority="high"
+          decoding="async"
+          class="profile-avatar"
+        />
+        <div class="profile-meta">
+          <h1 id="main-content" tabindex="-1" class="profile-name">
+            {profile.name}
+          </h1>
+          <p class="profile-headline">{profile.headline}</p>
+          <div class="profile-subline">
+            {profile.location && <span>{profile.location}</span>}
+            {
+              profile.websiteUrl && profile.websiteLabel && (
+                <a
+                  href={profile.websiteUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="pill-link"
+                >
+                  <span>{profile.websiteLabel}</span>
+                  <span class="arrow-icon" aria-hidden="true">↗</span>
+                </a>
+              )
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" id="theme-toggle" class="icon-button">
+          <span class="theme-option-dark">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <span class="visually-hidden">Switch to dark theme</span>
+          </span>
+          <span class="theme-option-light">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2"></path>
+              <path d="M12 20v2"></path>
+              <path d="m4.93 4.93 1.41 1.41"></path>
+              <path d="m17.66 17.66 1.41 1.41"></path>
+              <path d="M2 12h2"></path>
+              <path d="M20 12h2"></path>
+              <path d="m6.34 17.66-1.41 1.41"></path>
+              <path d="m19.07 4.93-1.41 1.41"></path>
+            </svg>
+            <span class="visually-hidden">Switch to light theme</span>
+          </span>
+        </button>
+
+        <button type="button" id="print-btn" class="icon-button">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect width="12" height="8" x="6" y="14"></rect>
+          </svg>
+          <span class="visually-hidden">Print CV or save as PDF</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="cv-section">
+        <h2 class="section-heading">About</h2>
+        <p class="about-copy">{profile.about}</p>
+      </section>
+
+      {
+        experience.items.length > 0 && (
+          <section class="cv-section">
+            <h2 class="section-heading">Work Experience</h2>
+            <ul role="list" class="cv-list">
+              {experience.items.map((item) => (
+                <li class="cv-row">
+                  <div class="cv-row-aside">{item.period}</div>
+                  <div class="cv-row-body">
+                    <div class="cv-row-title-line">
+                      <h3 class="cv-row-title">
+                        {item.url ? (
+                          <a
+                            href={item.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-link"
+                          >
+                            <span>{item.role} at {item.company}</span>
+                            <span class="arrow-icon" aria-hidden="true">↗</span>
+                          </a>
+                        ) : (
+                          <span>{item.role} at {item.company}</span>
+                        )}
+                      </h3>
+                    </div>
+                    {item.location && <p class="cv-row-subtitle">{item.location}</p>}
+                    {item.description && <p class="cv-row-desc">{item.description}</p>}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+
+      {
+        projectsWithDims.length > 0 && (
+          <section class="cv-section">
+            <h2 class="section-heading">Projects</h2>
+            <ul role="list" class="cv-list">
+              {projectsWithDims.map((project) => (
+                <li class="cv-row">
+                  <div class="cv-row-aside">{project.year}</div>
+                  <div class="cv-row-body">
+                    <div class="cv-row-title-line">
+                      <h3 class="cv-row-title">
+                        {project.url ? (
+                          <a
+                            href={project.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-link"
+                          >
+                            <span>{project.title}</span>
+                            <span class="arrow-icon" aria-hidden="true">↗</span>
+                          </a>
+                        ) : (
+                          <span>{project.title}</span>
+                        )}
+                      </h3>
+                      {project.sourceUrl && (
+                        <a
+                          href={project.sourceUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="inline-link inline-link--muted"
+                        >
+                          <span>
+                            Source<span class="visually-hidden"> code for {project.title}</span>
+                          </span>
+                          <span class="arrow-icon" aria-hidden="true">↗</span>
+                        </a>
+                      )}
+                    </div>
+
+                    {project.description && <p class="cv-row-desc">{project.description}</p>}
+
+                    {project.tags && project.tags.length > 0 && (
+                      <p class="cv-row-tags">{project.tags.join(' · ')}</p>
+                    )}
+
+                    {project.image && project.dimensions && (
+                      <button
+                        type="button"
+                        class="project-thumb-btn"
+                        data-lightbox-src={project.image}
+                        data-lightbox-title={project.title}
+                        data-lightbox-alt={project.imageAlt || `${project.title} preview`}
+                        data-lightbox-url={project.url || ''}
+                      >
+                        <img
+                          src={project.image}
+                          alt={project.imageAlt || `${project.title} screenshot`}
+                          width={project.dimensions.width}
+                          height={project.dimensions.height}
+                          loading="lazy"
+                          decoding="async"
+                          class="project-thumb-img"
+                        />
+                        <span class="visually-hidden">Open larger preview of {project.title}</span>
+                      </button>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+
+      {
+        educationItems.length > 0 && (
+          <section class="cv-section">
+            <h2 class="section-heading">Education</h2>
+            <ul role="list" class="cv-list">
+              {educationItems.map((item) => (
+                <li class="cv-row">
+                  <div class="cv-row-aside">{item.period}</div>
+                  <div class="cv-row-body">
+                    <div class="cv-row-title-line">
+                      <h3 class="cv-row-title">
+                        {item.url ? (
+                          <a
+                            href={item.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-link"
+                          >
+                            <span>{item.degree} at {item.institution}</span>
+                            <span class="arrow-icon" aria-hidden="true">↗</span>
+                          </a>
+                        ) : (
+                          <span>{item.degree} at {item.institution}</span>
+                        )}
+                      </h3>
+                    </div>
+                    {item.location && <p class="cv-row-subtitle">{item.location}</p>}
+                    {item.description && <p class="cv-row-desc">{item.description}</p>}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+
+      {
+        skills.groups.length > 0 && (
+          <section class="cv-section">
+            <h2 class="section-heading">Skills</h2>
+            <ul role="list" class="cv-list cv-list--compact">
+              {skills.groups.map((group) => (
+                <li class="cv-row">
+                  <div class="cv-row-aside">{group.category}</div>
+                  <div class="cv-row-body">
+                    <p class="cv-row-desc">{group.items.join(', ')}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+
+      {
+        contact.items.length > 0 && (
+          <section class="cv-section">
+            <h2 class="section-heading">Contact</h2>
+            <ul role="list" class="cv-list cv-list--compact">
+              {contact.items.map((item) => {
+                const isExternal = item.url.startsWith('http');
+                const isEmail = item.url.startsWith('mailto:') || item.handle === contact.email;
+                return (
+                  <li class="cv-row">
+                    <div class="cv-row-aside">{item.label}</div>
+                    <div class="cv-row-body">
+                      <div class="contact-value-wrap">
+                        <a
+                          href={item.url}
+                          target={isExternal ? '_blank' : undefined}
+                          rel={isExternal ? 'noopener noreferrer' : undefined}
+                          class="inline-link"
+                        >
+                          <span>
+                            {item.handle}
+                            <span class="visually-hidden"> via {item.label}</span>
+                          </span>
+                          <span class="arrow-icon" aria-hidden="true">↗</span>
+                        </a>
+                        {isEmail && contact.email && (
+                          <button
+                            type="button"
+                            class="copy-btn"
+                            data-copy-email={contact.email}
+                          >
+                            Copy
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        )
+      }
+    </main>
+
+    <footer class="site-footer">
+      <span>© {currentYear} {profile.name}</span>
+      <a href="/admin/" class="inline-link inline-link--muted">Manage content</a>
+    </footer>
+  </div>
+
+  <dialog
+    id="image-lightbox"
+    class="lightbox-dialog"
+    closedby="any"
+    aria-labelledby="lightbox-caption"
+  >
+    <div class="lightbox-frame">
+      <div class="lightbox-header">
+        <p id="lightbox-caption" class="lightbox-title"></p>
+        <div class="lightbox-actions">
+          <a
+            id="lightbox-visit"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="pill-link"
+            hidden
+          >
+            <span>Visit live</span>
+            <span class="arrow-icon" aria-hidden="true">↗</span>
+          </a>
+          <form method="dialog">
+            <button type="submit" class="lightbox-close">Close</button>
+          </form>
+        </div>
+      </div>
+      <div class="lightbox-body">
+        <img id="lightbox-img" src="" alt="" class="lightbox-img" />
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    const STORAGE_KEY = 'color-scheme';
+    const metaScheme = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const osDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+    function getStoredScheme(): 'light' | 'dark' | null {
+      try {
+        const val = localStorage.getItem(STORAGE_KEY);
+        return val === 'light' || val === 'dark' ? val : null;
+      } catch {
+        return null;
+      }
+    }
+
+    function applyScheme(scheme: 'light' | 'dark' | null) {
+      if (metaScheme) {
+        metaScheme.content = scheme ?? 'light dark';
+      }
+    }
+
+    if (themeToggleBtn) {
+      themeToggleBtn.addEventListener('click', () => {
+        const osScheme: 'light' | 'dark' = osDarkQuery.matches ? 'dark' : 'light';
+        const currentRendered = getStoredScheme() ?? osScheme;
+        const target: 'light' | 'dark' = currentRendered === 'dark' ? 'light' : 'dark';
+
+        if (target === osScheme) {
+          try {
+            localStorage.removeItem(STORAGE_KEY);
+          } catch {}
+          applyScheme(null);
+        } else {
+          try {
+            localStorage.setItem(STORAGE_KEY, target);
+          } catch {}
+          applyScheme(target);
+        }
+      });
+    }
+
+    window.addEventListener('storage', (event) => {
+      if (event.key === STORAGE_KEY) {
+        const val = event.newValue;
+        applyScheme(val === 'light' || val === 'dark' ? val : null);
+      }
+    });
+
+    const printBtn = document.getElementById('print-btn');
+    if (printBtn) {
+      printBtn.addEventListener('click', () => window.print());
+    }
+
+    const liveStatus = document.getElementById('live-status');
+    document.querySelectorAll<HTMLButtonElement>('[data-copy-email]').forEach((btn) => {
+      let resetTimer: number | undefined;
+      btn.addEventListener('click', async () => {
+        const email = btn.dataset.copyEmail;
+        if (!email) return;
+        try {
+          await navigator.clipboard.writeText(email);
+          btn.textContent = 'Copied';
+          if (liveStatus) liveStatus.textContent = 'Email copied to clipboard';
+        } catch {
+          btn.textContent = 'Copy failed';
+          if (liveStatus) liveStatus.textContent = 'Could not copy email to clipboard';
+        }
+        window.clearTimeout(resetTimer);
+        resetTimer = window.setTimeout(() => {
+          btn.textContent = 'Copy';
+          if (liveStatus) liveStatus.textContent = '';
+        }, 2000);
+      });
+    });
+
+    const dialog = document.getElementById('image-lightbox') as HTMLDialogElement | null;
+    const lightboxImg = document.getElementById('lightbox-img') as HTMLImageElement | null;
+    const lightboxCaption = document.getElementById('lightbox-caption');
+    const lightboxVisit = document.getElementById('lightbox-visit') as HTMLAnchorElement | null;
+
+    if (dialog && lightboxImg && lightboxCaption && lightboxVisit) {
+      document.querySelectorAll<HTMLButtonElement>('[data-lightbox-src]').forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+          const src = trigger.dataset.lightboxSrc ?? '';
+          const title = trigger.dataset.lightboxTitle ?? '';
+          const alt = trigger.dataset.lightboxAlt ?? title;
+          const url = trigger.dataset.lightboxUrl ?? '';
+
+          lightboxImg.src = src;
+          lightboxImg.alt = alt;
+          lightboxCaption.textContent = title;
+
+          if (url) {
+            lightboxVisit.href = url;
+            lightboxVisit.hidden = false;
+          } else {
+            lightboxVisit.hidden = true;
+          }
+
+          dialog.showModal();
+        });
+      });
+
+      // Fallback backdrop dismiss for browsers without closedby="any"
+      dialog.addEventListener('click', (event) => {
+        if (event.target === dialog) {
+          dialog.close();
+        }
+      });
+
+      dialog.addEventListener('close', () => {
+        lightboxImg.removeAttribute('src');
+      });
+    }
+  </script>
+</Layout>

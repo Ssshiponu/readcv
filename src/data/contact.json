@@ -1,0 +1,35 @@
+{
+  "email": "sshiponuddin22@gmail.com",
+  "items": [
+    {
+      "label": "Email",
+      "handle": "sshiponuddin22@gmail.com",
+      "url": "mailto:sshiponuddin22@gmail.com"
+    },
+    {
+      "label": "GitHub",
+      "handle": "ssshiponu",
+      "url": "https://github.com/ssshiponu"
+    },
+    {
+      "label": "X / Twitter",
+      "handle": "@mohin_uddin_s",
+      "url": "https://x.com/mohin_uddin_s"
+    },
+    {
+      "label": "Facebook",
+      "handle": "mohinuddinshipon",
+      "url": "https://www.facebook.com/mohinuddinshipon/"
+    },
+    {
+      "label": "WhatsApp",
+      "handle": "+880 1737-854851",
+      "url": "https://wa.me/8801737854851"
+    },
+    {
+      "label": "Phone",
+      "handle": "+880 1737-854851",
+      "url": "tel:+8801737854851"
+    }
+  ]
+}

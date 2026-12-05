@@ -1,0 +1,110 @@
+backend:
+  name: github
+  repo: ssshiponu/readcv
+  branch: main
+
+media_folder: "public/uploads"
+public_folder: "/uploads"
+
+collections:
+  - name: "cv"
+    label: "Portfolio Content"
+    files:
+      - name: "profile"
+        label: "Profile & Bio"
+        file: "src/data/profile.json"
+        fields:
+          - { label: "Full Name", name: "name", widget: "string" }
+          - { label: "Headline", name: "headline", widget: "string" }
+          - { label: "Location", name: "location", widget: "string", required: false }
+          - { label: "Website Label", name: "websiteLabel", widget: "string", required: false }
+          - { label: "Website URL", name: "websiteUrl", widget: "string", required: false }
+          - { label: "Avatar", name: "avatar", widget: "image" }
+          - { label: "Avatar Alt Text", name: "avatarAlt", widget: "string" }
+          - { label: "About", name: "about", widget: "text" }
+          - { label: "SEO Title", name: "seoTitle", widget: "string" }
+          - { label: "SEO Description", name: "seoDescription", widget: "text" }
+
+      - name: "experience"
+        label: "Work Experience"
+        file: "src/data/experience.json"
+        fields:
+          - label: "Entries"
+            name: "items"
+            widget: "list"
+            summary: "{{fields.period}} — {{fields.role}} at {{fields.company}}"
+            fields:
+              - { label: "Period", name: "period", widget: "string", hint: "e.g. 2026 — Now" }
+              - { label: "Role", name: "role", widget: "string" }
+              - { label: "Company", name: "company", widget: "string" }
+              - { label: "Company URL", name: "url", widget: "string", required: false }
+              - { label: "Location", name: "location", widget: "string", required: false }
+              - { label: "Description", name: "description", widget: "text", required: false }
+
+      - name: "projects"
+        label: "Projects"
+        file: "src/data/projects.json"
+        fields:
+          - label: "Projects"
+            name: "items"
+            widget: "list"
+            summary: "{{fields.year}} — {{fields.title}}"
+            fields:
+              - { label: "Year", name: "year", widget: "string" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Live URL", name: "url", widget: "string", required: false }
+              - { label: "Source Code URL", name: "sourceUrl", widget: "string", required: false }
+              - { label: "Description", name: "description", widget: "text" }
+              - label: "Tech Stack"
+                name: "tags"
+                widget: "list"
+                required: false
+                field: { label: "Tag", name: "tag", widget: "string" }
+              - { label: "Preview Screenshot", name: "image", widget: "image", required: false }
+              - { label: "Screenshot Alt Text", name: "imageAlt", widget: "string", required: false }
+
+      - name: "skills"
+        label: "Skills"
+        file: "src/data/skills.json"
+        fields:
+          - label: "Skill Groups"
+            name: "groups"
+            widget: "list"
+            summary: "{{fields.category}}"
+            fields:
+              - { label: "Category", name: "category", widget: "string" }
+              - label: "Skills"
+                name: "items"
+                widget: "list"
+                field: { label: "Skill", name: "skill", widget: "string" }
+
+      - name: "education"
+        label: "Education"
+        file: "src/data/education.json"
+        fields:
+          - label: "Entries"
+            name: "items"
+            widget: "list"
+            required: false
+            summary: "{{fields.period}} — {{fields.degree}}"
+            fields:
+              - { label: "Period", name: "period", widget: "string" }
+              - { label: "Degree / Program", name: "degree", widget: "string" }
+              - { label: "Institution", name: "institution", widget: "string" }
+              - { label: "Institution URL", name: "url", widget: "string", required: false }
+              - { label: "Location", name: "location", widget: "string", required: false }
+              - { label: "Description", name: "description", widget: "text", required: false }
+
+      - name: "contact"
+        label: "Contact & Links"
+        file: "src/data/contact.json"
+        fields:
+          - { label: "Primary Email (for Copy button)", name: "email", widget: "string" }
+          - label: "Contact Links"
+            name: "items"
+            widget: "list"
+            summary: "{{fields.label}}: {{fields.handle}}"
+            fields:
+              - { label: "Label", name: "label", widget: "string" }
+              - { label: "Handle / Display Text", name: "handle", widget: "string" }
+              - { label: "URL", name: "url", widget: "string" }

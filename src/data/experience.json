@@ -1,0 +1,20 @@
+{
+  "items": [
+    {
+      "period": "2026 — Now",
+      "role": "Co-Founder & CTO",
+      "company": "Aireply24",
+      "url": "https://aireply24.com",
+      "location": "Dhaka, Bangladesh",
+      "description": "Leading product architecture and AI orchestration for an automated customer support SaaS that connects Facebook Pages and WhatsApp for instant AI responses."
+    },
+    {
+      "period": "2024 — Now",
+      "role": "Full Stack Developer",
+      "company": "Independent",
+      "url": "https://github.com/ssshiponu",
+      "location": "Savar, Dhaka",
+      "description": "Designing and shipping custom web applications, AI sales agents, e-commerce platforms, and institutional websites using Python, Django, JavaScript, Alpine.js, Tailwind CSS, and PostgreSQL."
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "items": [
+    {
+      "year": "2026",
+      "title": "Aireply24",
+      "url": "https://aireply24.com",
+      "sourceUrl": "",
+      "description": "AI customer support agent SaaS connecting Facebook Pages for instant automated replies across Messenger and WhatsApp.",
+      "tags": ["Python", "Django", "PostgreSQL", "JavaScript", "Alpine.js", "Tailwind CSS"],
+      "image": "/uploads/project-aireply24.png",
+      "imageAlt": "Aireply24 AI customer support agent SaaS screenshot"
+    },
+    {
+      "year": "2026",
+      "title": "Bikri AI",
+      "url": "https://bikriai.expert",
+      "sourceUrl": "",
+      "description": "AI sales agent platform for local e-commerce businesses to connect Facebook Pages and WhatsApp accounts, answer customer questions, and collect orders automatically.",
+      "tags": ["Python", "Django", "PostgreSQL", "JavaScript", "Alpine.js", "Tailwind CSS"],
+      "image": "/uploads/project-bikri-ai.png",
+      "imageAlt": "Bikri AI sales agent platform screenshot"
+    },
+    {
+      "year": "2025",
+      "title": "Nilmoni",
+      "url": "https://nilmoni.netlify.app/",
+      "sourceUrl": "https://github.com/ssshiponu/nilmoni",
+      "description": "Free and open-source frontend for AI chatbots crafted with Alpine.js and Tailwind CSS.",
+      "tags": ["HTML", "JavaScript", "Alpine.js", "Tailwind CSS"],
+      "image": "/uploads/project-nilmoni.png",
+      "imageAlt": "Nilmoni open-source AI chatbot frontend screenshot"
+    },
+    {
+      "year": "2025",
+      "title": "GF GPT",
+      "url": "https://gfgpt.pythonanywhere.com/",
+      "sourceUrl": "https://github.com/ssshiponu/gfgpt",
+      "description": "AI-powered conversational chatbot web application built with Django and Alpine.js.",
+      "tags": ["Python", "Django", "JavaScript", "Alpine.js", "Tailwind CSS", "SQLite"],
+      "image": "/uploads/project-gfgpt.png",
+      "imageAlt": "GF GPT AI conversational chatbot screenshot"
+    },
+    {
+      "year": "2025",
+      "title": "Dhamrai Government College",
+      "url": "https://dhamraigovtcollege.pythonanywhere.com",
+      "sourceUrl": "https://github.com/ssshiponu/college-website",
+      "description": "Responsive college website built with Django and Tailwind CSS featuring dynamic content management, event listings, faculty profiles, and photo galleries.",
+      "tags": ["Python", "Django", "Tailwind CSS", "SQLite"],
+      "image": "/uploads/project-dhamrai-college.png",
+      "imageAlt": "Dhamrai Government College website screenshot"
+    },
+    {
+      "year": "2025",
+      "title": "Nixagone",
+      "url": "https://nixagone.pythonanywhere.com",
+      "sourceUrl": "https://github.com/ssshiponu/nixagone",
+      "description": "Customizable e-commerce web application built with Django featuring product management, shopping cart, and order handling.",
+      "tags": ["Python", "Django", "Alpine.js", "Tailwind CSS"],
+      "image": "/uploads/project-nixagone.png",
+      "imageAlt": "Nixagone Django e-commerce website screenshot"
+    }
+  ]
+}

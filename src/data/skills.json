@@ -1,0 +1,20 @@
+{
+  "groups": [
+    {
+      "category": "Frontend",
+      "items": ["HTML", "CSS", "JavaScript", "Tailwind CSS", "Alpine.js"]
+    },
+    {
+      "category": "Backend",
+      "items": ["Python", "Django", "Flask"]
+    },
+    {
+      "category": "Database",
+      "items": ["PostgreSQL", "SQLite"]
+    },
+    {
+      "category": "Tools & Ops",
+      "items": ["Linux", "Git", "Figma", "VS Code"]
+    }
+  ]
+}
