@@ -1,12 +1,12 @@
 # Mohin Uddin Shipon — Read.cv-Inspired Portfolio + Sveltia CMS
 
-A minimal, Read.cv-inspired personal CV & portfolio built with [Astro](https://astro.build/) and [Sveltia CMS](https://sveltiacms.app/), ready for free static hosting on Netlify.
+A minimal, Read.cv-inspired personal CV & portfolio built with [Astro](https://astro.build/) and [Sveltia CMS](https://sveltiacms.app/), configured for **self-hosted Dokploy** (`https://mohin.tech`) as well as static Netlify hosting.
 
 ## Features
 
 - **Minimal Read.cv layout**: Single-column (`600px`), two-column tabular timeline rows, monochrome light & dark themes following your system preference with an optional manual toggle, clickable project preview lightbox, and print-ready CV styles.
-- **Git-backed CMS (`/admin/`)**: Powered by Sveltia CMS (no database, no deprecated Netlify Git Gateway required). Edits commit directly to `src/data/*.json` and upload media to `public/uploads/`.
-- **Free Netlify hosting**: Static HTML/CSS output in `dist/` with automatic builds via `netlify.toml`.
+- **Git-backed CMS (`/admin/`)**: Powered by Sveltia CMS (no database needed). Edits commit directly to `src/data/*.json` and upload media to `public/uploads/`.
+- **Production Docker + Nginx container**: Multi-stage `Dockerfile` + `nginx.conf` tuned for Dokploy/Traefik with `/health` check, compression, security headers, and smart cache headers.
 
 ## Local Development
 
@@ -21,26 +21,27 @@ Open `http://localhost:4321` for the portfolio and `http://localhost:4321/admin/
 
 In `/admin/`, click **Work with Local Repository** (supported in Chromium-based browsers via the File System Access API) and select this project folder. Changes save straight to `src/data/*.json` with live reload.
 
-## Deploying to Netlify (Free)
+## Deploying to Self-Hosted Dokploy (`mohin.tech`)
 
-1. Push this repository to GitHub (e.g., `ssshiponu/readcv`).
-   - If you use a different GitHub repo name or branch, update `backend.repo` and `backend.branch` in `public/admin/config.yml`.
-2. In Netlify, choose **Add new site → Import an existing project** and select your GitHub repository.
-3. Netlify reads `netlify.toml` automatically (`npm run build`, publish directory `dist`) and deploys your site.
+1. **Push your changes to GitHub**:
+   Ensure the updated files (`Dockerfile`, `nginx.conf`, `.dockerignore`, `astro.config.mjs`, `public/admin/config.yml`, `public/robots.txt`) are committed and pushed to `Ssshiponu/readcv` (`main` branch).
+2. **DNS**:
+   Point an `A` record for `mohin.tech` (and optionally `www.mohin.tech`) to your Dokploy server's public IPv4 address.
+3. **Create Application in Dokploy**:
+   - **Source**: GitHub → `Ssshiponu/readcv`, branch `main`.
+   - **Build Type**: **Dockerfile** (`Dockerfile` at repo root).
+   - **Auto Deploy**: Enable **Auto Deploy** (so every CMS commit on GitHub automatically triggers a rebuild in Dokploy).
+4. **Domain & HTTPS in Dokploy**:
+   - Under **Domains**, add host `mohin.tech`, container port **`80`**, enable **HTTPS**, and select **Let's Encrypt** (`letsencrypt`).
+   - Optionally add a redirect rule or second domain for `www.mohin.tech` → `mohin.tech`.
+5. **Deploy**:
+   Click **Deploy**. Once live, verify `https://mohin.tech/`, `https://mohin.tech/health`, and `https://mohin.tech/admin/`.
 
-## Authenticating `/admin/` on Netlify
+## Authenticating `/admin/` on `mohin.tech`
 
-Sveltia CMS works with GitHub out of the box using either method below (both are free):
+Because `mohin.tech` is self-hosted (outside Netlify's OAuth proxy), sign into `https://mohin.tech/admin/` using a GitHub **Personal Access Token (PAT)**:
 
-### Option A: GitHub Personal Access Token (Fastest, zero OAuth setup)
-
-1. Visit `https://your-site.netlify.app/admin/`.
-2. Click **Sign in with GitHub** → choose **Sign in with Token**.
-3. Create a GitHub Fine-Grained Personal Access Token scoped to this repository with **Contents: Read and write** permission and paste it in.
-
-### Option B: Netlify GitHub OAuth (One-click GitHub login)
-
-1. In GitHub **Settings → Developer settings → OAuth Apps**, create a new OAuth App with Authorization callback URL:
-   `https://api.netlify.com/auth/done`
-2. In your Netlify dashboard under **Site configuration → Access & security → OAuth**, add the GitHub Client ID and Client Secret.
-3. Visit `https://your-site.netlify.app/admin/` and sign in with GitHub directly.
+1. On GitHub, go to **Settings → Developer settings → Personal access tokens → Fine-grained tokens**.
+2. Create a token scoped only to `Ssshiponu/readcv` with **Repository permissions → Contents: Read and write**.
+3. Open `https://mohin.tech/admin/`, click **Sign in with GitHub → Sign in with Token**, and paste your token.
+4. Any edits you publish commit directly to `main` on GitHub and trigger an automatic Dokploy rebuild.
